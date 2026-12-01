@@ -55,13 +55,16 @@ export async function displayPlants(list) {
       <p>exposition: ${elt.exposition}</p>
       <p>stock: ${elt.quantity}</p>
       <p>prix: ${elt.price}</p>
-      <div class="flex gap-5 text-xs p-2 justify-end bg-[#7B9268] rounded-lg mt-2">
+      <div class="flex gap-5 text-xs p-2 justify-between bg-[#7B9268] rounded-lg mt-2">
+      <div>${critiqueStck(elt)}</div>
+      <div>
         <button>
           <i class="pencil fa-solid fa-pencil fa-xl" style="color: white"></i>
         </button>
         <button>
           <i class="trash fa-solid fa-trash fa-xl" style="color: white"></i>
         </button>
+      </div>
       </div>
 </div>
     `
@@ -76,11 +79,11 @@ export function addPlant(list) {
     if (!validate) {
         return
     }
-    const exposition=document.querySelector("#exp")
-    const category=document.querySelector("#cat")
+    const exposition = document.querySelector("#exp")
+    const category = document.querySelector("#cat")
 
     const plantObj = {
-        // id:`plt- ${Date.now()}`
+        // id:`plt-${Date.now()}`
         id: Date.now(),
         name: validate.name,
         scientificName: "-",
@@ -97,4 +100,12 @@ export function addPlant(list) {
     document.querySelector("#formAj").reset()
 }
 
+function critiqueStck(plant) {
+    if (plant.quantity <= 5) {
+        return `<span class="  bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded-full">
+            Stock critique
+        </span>`
+    }
+    return ""
+}
 

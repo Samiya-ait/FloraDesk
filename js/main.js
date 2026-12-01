@@ -24,7 +24,7 @@ addBtn.addEventListener("click",(e)=>{
 formAj.addEventListener("submit",(e)=>{
     e.preventDefault()
     addPlant(copyPlants)
-    ajModal.close()
+    ajModal.close  ()
 })
 
 
