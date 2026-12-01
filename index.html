@@ -216,45 +216,51 @@
     <!-- ajouter -->
     <dialog id="ajouter" class="m-auto h-fit w-1/3 opacity-75 rounded-xl p-5">
       <h1 class="text-center text-2xl py-3">ajouter une plante:</h1>
+
+<form id="formAj"  action="">
       <p class="py-2">
-        <label for="" class="font-bold">nom:</label>
-        <input type="text" class="w-full" />
+        <label for="nom" class="font-bold">nom:</label>
+        <input type="text" class="w-full" id="nom" />
+        <p id="errName"></p>
       </p>
       <p class="py-2">
-        <label for="" class="font-bold">catégorie:</label>
-        <select name="" id="" class="w-full">
-          <option value="">Aromatique</option>
-          <option value="">Plante d'intérieur</option>
-          <option value="">Arbre fruitier</option>
-          <option value="">Succulente</option>
-          <option value="">Plante ornementale</option>
+        <label for="cat" class="font-bold">catégorie:</label>
+        <select name="" id="cat" class="w-full">
+          <option value="Aromatique">Aromatique</option>
+          <option value="Plante d'intérieur">Plante d'intérieur</option>
+          <option value="Arbre fruitier">Arbre fruitier</option>
+          <option value="Succulente">Succulente</option>
+          <option value="Plante ornementale">Plante ornementale</option>
         </select>
       </p>
       <p class="py-2">
-        <label for="" class="font-bold">Exposition:</label>
-        <select name="" id="" class="w-full">
-          <option value="">Mi-ombre</option>
-          <option value="">Plein soleil</option>
-          <option value="">Lumière indirecte</option>
-          <option value="">Ombre</option>
+        <label for="exp" class="font-bold">Exposition:</label>
+        <select name="" id="exp" class="w-full">
+          <option value="Mi-ombre">Mi-ombre</option>
+          <option value="Plein soleil">Plein soleil</option>
+          <option value="Lumière indirecte">Lumière indirecte</option>
+          <option value="Ombre">Ombre</option>
         </select>
       </p>
       <p class="py-2">
-        <label for="" class="font-bold">quantité</label>
-        <input type="number" class="w-full" />
+        <label for="qty" class="font-bold">quantité</label>
+        <input type="number" class="w-full" id="qty" min="0"/>
+        <p id="errQty"></p>
       </p>
       <p class="py-2">
-        <label for="" class="font-bold"> Prix unitaire</label>
-        <input type="number" class="w-full" />
+        <label for="price" class="font-bold"> Prix unitaire</label>
+        <input type="number" class="w-full" id="price"  min="0"/>
+        <p id="errPrice"></p>
       </p>
       <p class="py-2">
-        <label for="" class="font-bold">URL image: </label>
-        <input type="url" class="w-full" />
+        <label for="img" class="font-bold">URL image: </label>
+        <input type="url" class="w-full" id="img"/>
       </p>
       <p class="flex justify-end gap-5">
-        <button>Annuler</button>
-        <button>Ajouter</button>
+        <button id="cancelAj">Annuler</button>
+        <button id="yesAddP" type="submit">Ajouter</button>
       </p>
+      </form>
     </dialog>
 
     <!-- modifier -->
