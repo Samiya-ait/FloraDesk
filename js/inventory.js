@@ -38,3 +38,35 @@ export function validation(name, price, quantity) {
 }
 
 }
+
+const container=document.querySelector("#container")
+
+export async function displayPlants(list) {
+  container.innerHTML = ""
+
+  list.forEach((elt) => {
+    container.innerHTML += `
+<div class="p-4 h-full border border-4 border-[#7B9268] rounded-lg">
+      <img
+        src="${elt.image || "../assets/images/no_img.jpg"}"
+        alt="${elt.name}"
+        class="w-full h-40 object-contain mb-4"
+      />
+      <p>name: ${elt.name || elt.scientificName}</p>
+      <p>category: ${elt.category}</p>
+      <p>stock: ${elt.quantity}</p>
+      <p>prix: ${elt.price}</p>
+      <div class="flex gap-5 text-xs p-2 justify-end bg-[#7B9268] rounded-lg mt-2">
+        <button>
+          <i class="fa-solid fa-pencil fa-xl" style="color: white"></i>
+        </button>
+        <button>
+          <i class="fa-solid fa-trash fa-xl" style="color: white"></i>
+        </button>
+      </div>
+</div>
+    `
+  })
+}
+
+

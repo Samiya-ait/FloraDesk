@@ -42,23 +42,24 @@
     >
       <article
         class="flex w-2/3 justify-around text-center items-center max-lg:w-full max-md:grid-cols-1"
+        id="kpi"
       >
         <div
           class="border border-xl border-white w-1/3 mx-5 py-10 bg-[#F2F098] rounded-3xl"
         >
-          <p class="font-bold">1000</p>
+          <p id="ref" class="font-bold">1000</p>
           <p class="text-xs">References</p>
         </div>
         <div
           class="border border-white border-xl w-1/3 py-10 bg-[#F2F098] rounded-3xl"
         >
-          <p class="font-bold">245</p>
+          <p id="quant"  class="font-bold">245</p>
           <p class="text-xs">Quantités</p>
         </div>
         <div
           class="border border-white border-xl w-1/3 mx-5 py-10 bg-[#F2F098] rounded-3xl"
         >
-          <p class="font-bold">2143</p>
+          <p id="CH" class="font-bold">2143</p>
           <p class="text-xs">Valeur financière totale</p>
         </div>
       </article>
@@ -83,9 +84,9 @@
         </div>
       </article>
     </section>
-    <main class="w-full text-[#25452F]">
+    <main class="w-full text-[#25452F]" >
       <div
-        class="bg-[#9CB687] grid grid-cols-4 gap-3 p-3 max-lg:grid-cols-2 max-md:grid-cols-1"
+        class="bg-[#9CB687] grid grid-cols-4 gap-3 p-3 max-lg:grid-cols-2 max-md:grid-cols-1" 
       >
         <input
           type="search"
@@ -111,106 +112,7 @@
           + Ajouter
         </button>
       </div>
-      <div
-        class="bg-[#FBF9CA] grid grid-cols-4 max-lg:grid-cols-2 max-md:grid-cols-1 gap-8 p-4"
-      >
-        <div class="p-4 h-full border border-4 border-[#7B9268] rounded-lg">
-          <img
-            src="assets/images//plant.png"
-            alt="plant"
-            class="w-full h-40 object-contain mb-4"
-          />
-          <p>name:</p>
-          <p>stock:</p>
-          <p>prix:</p>
-          <div
-            class="flex gap-5 text-xs p-2 justify-end bg-[#7B9268] rounded-lg mt-2"
-          >
-            <button>
-              <span
-                ><i class="fa-solid fa-pencil fa-xl" style="color: white"></i
-              ></span>
-            </button>
-            <button>
-              <span
-                ><i class="fa-solid fa-trash fa-xl" style="color: white"></i
-              ></span>
-            </button>
-          </div>
-        </div>
-        <div class="p-4 h-full border border-4 border-[#7B9268] rounded-lg">
-          <img
-            src="assets/images//plant.png"
-            alt=""
-            class="w-full h-40 object-contain mb-4"
-          />
-          <p>name:</p>
-          <p>stock:</p>
-          <p>prix:</p>
-          <div
-            class="flex gap-5 text-xs p-2 justify-end bg-[#7B9268] rounded-lg mt-2"
-          >
-            <button>
-              <span
-                ><i class="fa-solid fa-pencil fa-xl" style="color: white"></i
-              ></span>
-            </button>
-            <button>
-              <span
-                ><i class="fa-solid fa-trash fa-xl" style="color: white"></i
-              ></span>
-            </button>
-          </div>
-        </div>
-        <div class="p-4 h-full border border-4 border-[#7B9268] rounded-lg">
-          <img
-            src="assets/images//plant.png"
-            alt=""
-            class="w-full h-40 object-contain mb-4"
-          />
-          <p>name:</p>
-          <p>stock:</p>
-          <p>prix:</p>
-          <div
-            class="flex gap-5 text-xs p-2 justify-end bg-[#7B9268] rounded-lg mt-2"
-          >
-            <button>
-              <span
-                ><i class="fa-solid fa-pencil fa-xl" style="color: white"></i
-              ></span>
-            </button>
-            <button>
-              <span
-                ><i class="fa-solid fa-trash fa-xl" style="color: white"></i
-              ></span>
-            </button>
-          </div>
-        </div>
-        <div class="p-4 h-full border border-4 border-[#7B9268] rounded-lg">
-          <img
-            src="assets/plant.png"
-            alt=""
-            class="w-full h-40 object-contain mb-4"
-          />
-          <p>name:</p>
-          <p>stock:</p>
-          <p>prix:</p>
-          <div
-            class="flex gap-5 text-xs p-2 justify-end bg-[#7B9268] rounded-lg mt-2"
-          >
-            <button>
-              <span
-                ><i class="fa-solid fa-pencil fa-xl" style="color: white"></i
-              ></span>
-            </button>
-            <button>
-              <span
-                ><i class="fa-solid fa-trash fa-xl" style="color: white"></i
-              ></span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <div class="bg-[#FBF9CA] grid grid-cols-4 max-lg:grid-cols-2 max-md:grid-cols-1 gap-8 p-4" id="container"></div>
     </main>
 
     <!-- ajouter -->
