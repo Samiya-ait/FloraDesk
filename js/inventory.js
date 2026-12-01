@@ -1,5 +1,4 @@
 
-
 export function validation(name, price, quantity) {
     const nameValue = name.value.trim()
     const priceValue = price.value
@@ -31,21 +30,20 @@ export function validation(name, price, quantity) {
         errPrice.classList.add("text-red-600", "text-xs")
         return
     }
-    return  {
-    name: nameValue,
-    quantity: Number(quantityValue),
-    price: Number(priceValue)
-}
+    return {
+        name: nameValue,
+        quantity: Number(quantityValue),
+        price: Number(priceValue)
+    }
 
 }
-
-const container=document.querySelector("#container")
 
 export async function displayPlants(list) {
-  container.innerHTML = ""
+    const container = document.querySelector("#container")
+    container.innerHTML = ""
 
-  list.forEach((elt) => {
-    container.innerHTML += `
+    list.forEach((elt) => {
+        container.innerHTML += `
 <div class="p-4 h-full border border-4 border-[#7B9268] rounded-lg">
       <img
         src="${elt.image || "../assets/images/no_img.jpg"}"
@@ -54,19 +52,49 @@ export async function displayPlants(list) {
       />
       <p>name: ${elt.name || elt.scientificName}</p>
       <p>category: ${elt.category}</p>
+      <p>exposition: ${elt.exposition}</p>
       <p>stock: ${elt.quantity}</p>
       <p>prix: ${elt.price}</p>
       <div class="flex gap-5 text-xs p-2 justify-end bg-[#7B9268] rounded-lg mt-2">
         <button>
-          <i class="fa-solid fa-pencil fa-xl" style="color: white"></i>
+          <i class="pencil fa-solid fa-pencil fa-xl" style="color: white"></i>
         </button>
         <button>
-          <i class="fa-solid fa-trash fa-xl" style="color: white"></i>
+          <i class="trash fa-solid fa-trash fa-xl" style="color: white"></i>
         </button>
       </div>
 </div>
     `
-  })
+    })
+}
+
+export function addPlant(list) {
+    const nameInput = document.querySelector("#nom")
+    const priceInput = document.querySelector("#price")
+    const qtyInput = document.querySelector("#qty")
+    let validate = validation(nameInput, priceInput, qtyInput)
+    if (!validate) {
+        return
+    }
+    const exposition=document.querySelector("#exp")
+    const category=document.querySelector("#cat")
+
+    const plantObj = {
+        // id:`plt- ${Date.now()}`
+        id: Date.now(),
+        name: validate.name,
+        scientificName: "-",
+        category: category.value,
+        exposition: exposition.value,
+        watering: "-",
+        quantity: validate.quantity,
+        price: validate.price,
+        image: "../assets/images/no_img.jpg"
+
+    }
+    list.push(plantObj)
+    displayPlants(list)
+    document.querySelector("#formAj").reset()
 }
 
 
