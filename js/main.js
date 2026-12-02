@@ -1,7 +1,6 @@
 import { getPlants } from "./api.js";
 import { quantity, reference, totalMoney } from "./dashboard.js";
-import { addPlant, displayPlants } from "./inventory.js";
-
+import { addPlant, deleteCard, displayPlants, FillUpdateForm, updateCard } from "./inventory.js";
 
 let plants=await getPlants()
 const copyPlants=([...plants])
@@ -20,13 +19,57 @@ addBtn.addEventListener("click",(e)=>{
     ajModal.showModal()
 })
 
-
 formAj.addEventListener("submit",(e)=>{
     e.preventDefault()
     addPlant(copyPlants)
-    ajModal.close  ()
+    ajModal.close()
 })
 
+const mfModal=document.querySelector("#modifier")
+const suppModal=document.querySelector("#supprimer")
+
+const formUp=document.querySelector("#formUp")
+
+let IdUpdate=null
+let IdSupp=null
+
+container.addEventListener("click",(e)=>{
 
 
+    const click=e.target.closest("[data-action]") 
+    if(!click)return
+
+    const id=click.closest(".carte").dataset.id    
+    if(click.dataset.action==="modifier"){
+        IdUpdate=id 
+        FillUpdateForm(copyPlants,mfModal,id)
+    }
+
+    if(click.dataset.action==="supprimer"){
+        IdSupp=id
+        suppModal.showModal()
+    }
+
+})
+
+formUp.addEventListener("submit",(e)=>{
+    e.preventDefault()
+    updateCard(copyPlants,IdUpdate)
+})
+
+const btnDelete=document.querySelector("#eltDelete")
+btnDelete.addEventListener("click",(e)=>{
+     deleteCard(copyPlants,IdSupp)
+})
+
+const cancelUp=document.querySelector("#cancelUp")
+const cancelDlt=document.querySelector("#cancelDlt")
+
+cancelUp.addEventListener("click",(e)=>{
+    mfModal.close()
+})
+
+cancelDlt.addEventListener("click",(e)=>{
+    suppModal.close()
+})
 

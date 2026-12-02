@@ -38,13 +38,13 @@ export function validation(name, price, quantity) {
 
 }
 
-export async function displayPlants(list) {
+export function displayPlants(list) {
     const container = document.querySelector("#container")
     container.innerHTML = ""
 
     list.forEach((elt) => {
         container.innerHTML += `
-<div class="p-4 h-full border border-4 border-[#7B9268] rounded-lg">
+<div class="carte p-4 h-full border border-4 border-[#7B9268] rounded-lg" data-id=${elt.id}>
       <img
         src="${elt.image || "../assets/images/no_img.jpg"}"
         alt="${elt.name}"
@@ -58,11 +58,11 @@ export async function displayPlants(list) {
       <div class="flex gap-5 text-xs p-2 justify-between bg-[#7B9268] rounded-lg mt-2">
       <div>${critiqueStck(elt)}</div>
       <div>
-        <button>
-          <i class="pencil fa-solid fa-pencil fa-xl" style="color: white"></i>
+        <button >
+          <i data-action="modifier" class="pencil fa-solid fa-pencil fa-xl" style="color: white"></i>
         </button>
-        <button>
-          <i class="trash fa-solid fa-trash fa-xl" style="color: white"></i>
+        <button >
+          <i  data-action="supprimer" class="trash fa-solid fa-trash fa-xl" style="color: white"></i>
         </button>
       </div>
       </div>
@@ -83,8 +83,7 @@ export function addPlant(list) {
     const category = document.querySelector("#cat")
 
     const plantObj = {
-        // id:`plt-${Date.now()}`
-        id: Date.now(),
+        id: `plt-${Date.now()}`,
         name: validate.name,
         scientificName: "-",
         category: category.value,
@@ -93,7 +92,6 @@ export function addPlant(list) {
         quantity: validate.quantity,
         price: validate.price,
         image: "../assets/images/no_img.jpg"
-
     }
     list.push(plantObj)
     displayPlants(list)
@@ -109,3 +107,44 @@ function critiqueStck(plant) {
     return ""
 }
 
+export function FillUpdateForm(list,modal,id){
+    const name=document.querySelector("#nom-mf")
+    const category=document.querySelector("#cat-mf")
+    const exposition=document.querySelector("#exp-mf")
+    const quantity=document.querySelector("#qty-mf")
+    const price=document.querySelector("#price-mf")
+    const plant=list.find(elt=>elt.id===id)
+        name.value= plant.name
+        category.value=plant.category
+        exposition.value= plant.exposition
+        quantity.value= plant.quantity
+        price.value= plant.price
+    modal.showModal()
+}
+export function updateCard(list,id){
+    const name=document.querySelector("#nom-mf")
+    const category=document.querySelector("#cat-mf")
+    const exposition=document.querySelector("#exp-mf")
+    const quantity=document.querySelector("#qty-mf")
+    const price=document.querySelector("#price-mf")
+
+    if(id!==null){
+        const plant=list.find(elt=>elt.id===id)
+        plant.name=name.value
+        plant.category=category.value
+        plant.exposition=exposition.value
+        plant.quantity=quantity.value
+        plant.price=price.value
+
+        list.push(plant)
+        id=null
+    displayPlants(list)
+    document.querySelector("#formUp").reset()
+    }
+}
+
+export function deleteCard(list,id) {
+    const array=list.filter(elt=>elt.id!==id)
+    displayPlants(array)
+    id=null
+}
