@@ -1,5 +1,6 @@
 import { getPlants } from "./api.js";
 import { quantity, reference, totalMoney } from "./dashboard.js";
+import { rechFilter, sorting } from "./filters.js";
 import { addPlant, deleteCard, displayPlants, FillUpdateForm, updateCard } from "./inventory.js";
 
 let plants=await getPlants()
@@ -72,4 +73,38 @@ cancelUp.addEventListener("click",(e)=>{
 cancelDlt.addEventListener("click",(e)=>{
     suppModal.close()
 })
+
+
+const cardSearch=document.querySelector("#cardSearch")
+const selectCat=document.querySelector("#cat")
+const selectTri=document.querySelector("#tri")
+
+let searchCard=""
+let filter="tous"
+let order="tous"
+
+cardSearch.addEventListener("input",(e)=>{
+    searchCard=cardSearch.value.trim()
+    const sorted=sorting(order,rechFilter(copyPlants,searchCard,filter))
+    displayPlants(sorted)
+    
+    
+})
+
+selectCat.addEventListener("change",(e)=>{
+    filter=e.target.value
+    const sorted=sorting(order,rechFilter(copyPlants,searchCard,filter))
+    displayPlants(sorted)
+    
+})
+
+selectTri.addEventListener("change",(e)=>{
+    order=e.target.value
+    const sorted=sorting(order,rechFilter(copyPlants,searchCard,filter))
+    displayPlants(sorted)
+    
+})
+
+
+
 

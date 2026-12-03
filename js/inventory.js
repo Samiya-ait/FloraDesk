@@ -80,7 +80,7 @@ export function addPlant(list) {
         return
     }
     const exposition = document.querySelector("#exp")
-    const category = document.querySelector("#cat")
+    const category = document.querySelector("#catAj")
 
     const plantObj = {
         id: `plt-${Date.now()}`,
