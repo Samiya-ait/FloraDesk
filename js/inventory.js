@@ -1,3 +1,4 @@
+import { quantity, reference, totalMoney } from "./dashboard.js";
 
 export function validation(name, price, quantity) {
     const nameValue = name.value.trim()
@@ -69,6 +70,9 @@ export function displayPlants(list) {
 </div>
     `
     })
+    reference(list)
+quantity(list)
+totalMoney(list)
 }
 
 export function addPlant(list) {
@@ -95,6 +99,9 @@ export function addPlant(list) {
     }
     list.push(plantObj)
     displayPlants(list)
+    reference(list)
+quantity(list)
+totalMoney(list)
     document.querySelector("#formAj").reset()
 }
 
@@ -125,7 +132,7 @@ export function updateCard(list,id){
     const name=document.querySelector("#nom-mf")
     const category=document.querySelector("#cat-mf")
     const exposition=document.querySelector("#exp-mf")
-    const quantity=document.querySelector("#qty-mf")
+    const quantite=document.querySelector("#qty-mf")
     const price=document.querySelector("#price-mf")
 
     if(id!==null){
@@ -133,13 +140,17 @@ export function updateCard(list,id){
         plant.name=name.value
         plant.category=category.value
         plant.exposition=exposition.value
-        plant.quantity=quantity.value
+        plant.quantity=quantite.value
         plant.price=price.value
 
         list.push(plant)
         id=null
     displayPlants(list)
+    
     document.querySelector("#formUp").reset()
+    reference(list)
+quantity(list)
+totalMoney(list)
     }
 }
 
