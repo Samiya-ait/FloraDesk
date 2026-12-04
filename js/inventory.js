@@ -1,3 +1,4 @@
+import { getCoordinates, getForecast } from "./api.js";
 import { quantity, reference, totalMoney } from "./dashboard.js";
 
 export function validation(name, price, quantity) {
@@ -159,3 +160,48 @@ export function deleteCard(list,id) {
     displayPlants(array)
     id=null
 }
+
+
+export async function getWeather(city){
+    const coordinates= await getCoordinates(city)
+    const weather= await getForecast(coordinates)
+    return weather
+}
+
+
+
+export function getAdvice(weather) {
+    const temperature = weather.temperature_2m;
+    const precipitation = weather.precipitation;
+    const wind = weather.wind_speed_10m;
+
+    if (precipitation > 0) {
+        return "Il pleut : pas besoin d'arroser les plantes";
+    }
+    if (wind > 40) {
+        return "Il y a beaucoup de vent : protégez les pots";
+    }
+    if (temperature > 35) {
+        return "Il fait très chaud : arrosez les plantes";
+    }
+    if (temperature < 5) {
+        return "Il fait froid : protégez les plantes";
+    }
+    return "Conditions normales : arrosage habituel";
+}
+
+export function displayWeather(city,weather){
+    const weatherCard=document.querySelector("#weatherCard")
+    weatherCard.innerHTML=`
+    <div class="w-1/3">
+            <p>${weather.temperature_2m}</p>
+          </div>
+          <div class="w-2/3 text-sm/8">
+            <p>${city}</p>
+            <p>Vent:${weather.precipitation}</p>
+            <p>Précipitations:${weather.wind_speed_10m}</p>
+            <p>${getAdvice(weather)}</p>
+          </div>
+    `
+}
+

@@ -1,7 +1,7 @@
 import { getPlants } from "./api.js";
 import { quantity, reference, totalMoney } from "./dashboard.js";
 import { rechFilter, sorting } from "./filters.js";
-import { addPlant, deleteCard, displayPlants, FillUpdateForm, updateCard } from "./inventory.js";
+import { addPlant, deleteCard, displayPlants, displayWeather, FillUpdateForm, getWeather, updateCard } from "./inventory.js";
 
 let plants=await getPlants()
 const copyPlants=([...plants])
@@ -104,6 +104,16 @@ selectTri.addEventListener("change",(e)=>{
     displayPlants(sorted)
     
 })
+
+const searchMeteo=document.querySelector("#searchMeteo")
+searchMeteo.addEventListener("change",async(e)=>{
+    const city = searchMeteo.value.trim();
+    if (city === "") return;
+
+    const weather = await getWeather(city);
+    displayWeather(city, weather);
+})
+
 
 
 
