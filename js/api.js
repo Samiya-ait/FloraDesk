@@ -1,5 +1,3 @@
-// import { api, api_ville } from "./config.js";
-
 export async function getPlants() {
     try {
         const response = await fetch("../plants.json")

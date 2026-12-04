@@ -168,8 +168,6 @@ export async function getWeather(city){
     return weather
 }
 
-
-
 export function getAdvice(weather) {
     const temperature = weather.temperature_2m;
     const precipitation = weather.precipitation;
@@ -194,13 +192,13 @@ export function displayWeather(city,weather){
     const weatherCard=document.querySelector("#weatherCard")
     weatherCard.innerHTML=`
     <div class="w-1/3">
-            <p>${weather.temperature_2m}</p>
+            <p class="text-4xl " >${weather.temperature_2m} <span class="text-3xl" >°C</span></p>
           </div>
           <div class="w-2/3 text-sm/8">
-            <p>${city}</p>
-            <p>Vent:${weather.precipitation}</p>
-            <p>Précipitations:${weather.wind_speed_10m}</p>
-            <p>${getAdvice(weather)}</p>
+            <p class=" text-2xl">${city.toUpperCase()}</p>
+            <p class="text-[#58745D]">  Vent:<span class="text-[#385B43]" > ${weather.precipitation} </span></p>
+            <p class="text-[#58745D]">Précipitations:<span class="text-[#385B43]"> ${weather.wind_speed_10m}</span></p>
+            <p class="text-[#58745D]">${getAdvice(weather)}</p>
           </div>
     `
 }

@@ -18,7 +18,7 @@
   </head>
   <body class="font-[Average_Sans]">
     <header
-      class="flex justify-between bg-yellow-100 w-full fixed max-md:flex-col max-md:gap-2"
+      class="flex justify-between bg-yellow-100 w-full fixed max-md:flex-col max-md:gap-2 z-1"
     >
       <div class="flex items-center max-md:justify-center">
         <img src="assets/images/plant.png" alt="plant" width="30" height="30" />
@@ -63,26 +63,22 @@
           <p class="text-xs">Valeur financière totale</p>
         </div>
       </article>
-      <article class="flex-col w-1/3 pr-2 max-lg:w-full">
+      <article class="flex-col w-1/3 pr-2 max-lg:w-full  ">
         <input
           id="searchMeteo"
           type="search"
           placeholder="nom du ville..."
-          class="w-full my-2 border border-xl border-white border-2 outline-none rounded-lg py-2"
+          class="w-full my-2 border border-2 border-green-900 outline-none rounded-lg py-2"
         />
         <div
         id="weatherCard"
-          class="border border-white w-full h-50 flex justify-between items-center rounded-xl"
+          class="border border-2 border-green-900 w-full h-50 flex justify-between items-center rounded-xl bg-white opacity-75"
         >
-          <div class="w-1/3">
-            <p>Température</p>
+        <div class="w-full text-center ">
+          <p class="p-2 font-bold">veuillez saisir une ville...</p>
+          <i class="fa-solid fa-cloud-sun-rain fa-2xl" style="color: #F2F098;"></i>
           </div>
-          <div class="w-2/3 text-sm/8">
-            <p>City</p>
-            <p>Vent</p>
-            <p>Précipitations</p>
-            <p>conseil simple d'entretien</p>
-          </div>
+          
         </div>
       </article>
     </section>
