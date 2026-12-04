@@ -1,12 +1,12 @@
 import { getCoordinates, getForecast } from "./api.js";
-import { quantity, reference, totalMoney } from "./dashboard.js";
+import { quantitee, reference, totalMoney } from "./dashboard.js";
 
 export function validation(name, price, quantity) {
     const nameValue = name.value.trim()
     const priceValue = price.value
     const quantityValue = quantity.value
 
-    const regexNom=/^[a-zA-Z]+$/
+    const regexNom = /^[a-zA-Z]+$/
     const regexQty = /^(0|[1-9][0-9]*)$/
     const regexPrice = /^\d+(\.\d{1,2})?$/
 
@@ -22,7 +22,7 @@ export function validation(name, price, quantity) {
         errName.textContent = "le champ ne doit pas etre vide"
         errName.classList.add("text-red-600", "text-xs")
         return
-    }else if(!regexNom.test(nameValue)){
+    } else if (!regexNom.test(nameValue)) {
         errName.textContent = "saisez selement les lettres alphabétique"
         errName.classList.add("text-red-600", "text-xs")
         return
@@ -76,13 +76,10 @@ export function displayPlants(list) {
 </div>
     `
     })
-    reference(list)
-quantity(list)
-totalMoney(list)
 }
 
 export function addPlant(list) {
-    const ajModal=document.querySelector("#ajouter")
+    const ajModal = document.querySelector("#ajouter")
 
     const nameInput = document.querySelector("#nom")
     const priceInput = document.querySelector("#price")
@@ -101,15 +98,15 @@ export function addPlant(list) {
         category: category.value,
         exposition: exposition.value,
         watering: "-",
-        quantity: validate.quantity,
-        price: validate.price,
+        quantity: Number(validate.quantity),
+        price: Number(validate.price),
         image: "../assets/images/no_img.jpg"
     }
     list.push(plantObj)
     displayPlants(list)
     reference(list)
-quantity(list)
-totalMoney(list)
+    quantitee(list)
+    totalMoney(list)
     ajModal.close()
     document.querySelector("#formAj").reset()
 }
@@ -123,56 +120,63 @@ function critiqueStck(plant) {
     return ""
 }
 
-export function FillUpdateForm(list,modal,id){
-    const name=document.querySelector("#nom-mf")
-    const category=document.querySelector("#cat-mf")
-    const exposition=document.querySelector("#exp-mf")
-    const quantity=document.querySelector("#qty-mf")
-    const price=document.querySelector("#price-mf")
-    const plant=list.find(elt=>elt.id===id)
-        name.value= plant.name
-        category.value=plant.category
-        exposition.value= plant.exposition
-        quantity.value= plant.quantity
-        price.value= plant.price
+export function FillUpdateForm(list, modal, id) {
+    const name = document.querySelector("#nom-mf")
+    const category = document.querySelector("#cat-mf")
+    const exposition = document.querySelector("#exp-mf")
+    const quantity = document.querySelector("#qty-mf")
+    const price = document.querySelector("#price-mf")
+    const plant = list.find(elt => elt.id === id)
+    name.value = plant.name
+    category.value = plant.category
+    exposition.value = plant.exposition
+    quantity.value = plant.quantity
+    price.value = plant.price
     modal.showModal()
 }
-export function updateCard(list,id){
-    const name=document.querySelector("#nom-mf")
-    const category=document.querySelector("#cat-mf")
-    const exposition=document.querySelector("#exp-mf")
-    const quantite=document.querySelector("#qty-mf")
-    const price=document.querySelector("#price-mf")
+export function updateCard(list, id) {
+    const name = document.querySelector("#nom-mf")
+    const category = document.querySelector("#cat-mf")
+    const exposition = document.querySelector("#exp-mf")
+    const quantite = document.querySelector("#qty-mf")
+    const price = document.querySelector("#price-mf")
 
-    if(id!==null){
-        const plant=list.find(elt=>elt.id===id)
-        plant.name=name.value
-        plant.category=category.value
-        plant.exposition=exposition.value
-        plant.quantity=quantite.value
-        plant.price=price.value
+    if (id !== null) {
+        // const plant = list.find(elt => elt.id === id)
+        const index = list.findIndex(elt => elt.id === id)
+        const plant = list[index]
+        plant.name = name.value
+        plant.category = category.value
+        plant.exposition = exposition.value
+        plant.quantity = quantite.value
+        plant.price = price.value
 
-        list.push(plant)
-        id=null
-    displayPlants(list)
-    
-    document.querySelector("#formUp").reset()
-    reference(list)
-quantity(list)
-totalMoney(list)
+        // list.push(plant)
+        list[index] = plant
+        id = null
+        displayPlants(list)
+
+        document.querySelector("#formUp").reset()
+        reference(list)
+        quantitee(list)
+        totalMoney(list)
     }
 }
 
-export function deleteCard(list,id) {
-    const array=list.filter(elt=>elt.id!==id)
+export function deleteCard(list, id) {
+    const array = list.filter(elt => elt.id !== id)
     displayPlants(array)
-    id=null
+    id = null
+    reference(array)
+    quantitee(array)
+    totalMoney(array)
+    return array
 }
 
 
-export async function getWeather(city){
-    const coordinates= await getCoordinates(city)
-    const weather= await getForecast(coordinates)
+export async function getWeather(city) {
+    const coordinates = await getCoordinates(city)
+    const weather = await getForecast(coordinates)
     return weather
 }
 
@@ -196,9 +200,9 @@ export function getAdvice(weather) {
     return "Conditions normales : arrosage habituel";
 }
 
-export function displayWeather(city,weather){
-    const weatherCard=document.querySelector("#weatherCard")
-    weatherCard.innerHTML=`
+export function displayWeather(city, weather) {
+    const weatherCard = document.querySelector("#weatherCard")
+    weatherCard.innerHTML =`
     <div class="w-1/3">
             <p class="text-4xl " >${weather.temperature_2m} <span class="text-3xl" >°C</span></p>
           </div>

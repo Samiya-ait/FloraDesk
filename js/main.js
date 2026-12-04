@@ -1,15 +1,15 @@
 import { getPlants } from "./api.js";
-import { quantity, reference, totalMoney } from "./dashboard.js";
+import { quantitee,  reference, totalMoney } from "./dashboard.js";
 import { rechFilter, sorting } from "./filters.js";
 import { addPlant, deleteCard, displayPlants, displayWeather, FillUpdateForm, getWeather, updateCard } from "./inventory.js";
 
 let plants=await getPlants()
-const copyPlants=([...plants])
+let copyPlants=([...plants])
 displayPlants(copyPlants)
 
 
 reference(copyPlants)
-quantity(copyPlants)
+quantitee(copyPlants)
 totalMoney(copyPlants)
 
 
@@ -56,11 +56,13 @@ container.addEventListener("click",(e)=>{
 formUp.addEventListener("submit",(e)=>{
     e.preventDefault()
     updateCard(copyPlants,IdUpdate)
+    mfModal.close()
 })
 
 const btnDelete=document.querySelector("#eltDelete")
 btnDelete.addEventListener("click",(e)=>{
-     deleteCard(copyPlants,IdSupp)
+     copyPlants=deleteCard(copyPlants,IdSupp)
+     suppModal.close()
 })
 
 const cancelUp=document.querySelector("#cancelUp")
