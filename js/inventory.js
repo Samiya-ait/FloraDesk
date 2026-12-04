@@ -6,6 +6,7 @@ export function validation(name, price, quantity) {
     const priceValue = price.value
     const quantityValue = quantity.value
 
+    const regexNom=/^[a-zA-Z]+$/
     const regexQty = /^(0|[1-9][0-9]*)$/
     const regexPrice = /^\d+(\.\d{1,2})?$/
 
@@ -19,6 +20,10 @@ export function validation(name, price, quantity) {
 
     if (nameValue === "") {
         errName.textContent = "le champ ne doit pas etre vide"
+        errName.classList.add("text-red-600", "text-xs")
+        return
+    }else if(!regexNom.test(nameValue)){
+        errName.textContent = "saisez selement les lettres alphabétique"
         errName.classList.add("text-red-600", "text-xs")
         return
     }
@@ -77,6 +82,8 @@ totalMoney(list)
 }
 
 export function addPlant(list) {
+    const ajModal=document.querySelector("#ajouter")
+
     const nameInput = document.querySelector("#nom")
     const priceInput = document.querySelector("#price")
     const qtyInput = document.querySelector("#qty")
@@ -103,6 +110,7 @@ export function addPlant(list) {
     reference(list)
 quantity(list)
 totalMoney(list)
+    ajModal.close()
     document.querySelector("#formAj").reset()
 }
 
