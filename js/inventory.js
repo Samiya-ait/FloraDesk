@@ -218,8 +218,8 @@ export function displayWeather(city, weather) {
           </div>
           <div class="w-2/3 text-sm/8">
             <p class=" text-2xl">${city.toUpperCase()}</p>
-            <p class="text-[#58745D]">  Vent:<span class="text-[#385B43]" > ${weather.precipitation} </span></p>
-            <p class="text-[#58745D]">Précipitations:<span class="text-[#385B43]"> ${weather.wind_speed_10m}</span></p>
+            <p class="text-[#58745D]">  Vent:<span class="text-[#385B43]" > ${weather.wind_speed_10m} </span></p>
+            <p class="text-[#58745D]">Précipitations:<span class="text-[#385B43]"> ${weather.precipitation}</span></p>
             <p class="text-[#58745D]">${getAdvice(weather)}</p>
           </div>
     `
