@@ -4,8 +4,22 @@ import { rechFilter, sorting } from "./filters.js";
 import { addPlant, deleteCard, displayPlants, displayWeather, FillUpdateForm, getWeather, updateCard } from "./inventory.js";
 
 let plants=await getPlants()
-let copyPlants=([...plants])
-displayPlants(copyPlants)
+let copyPlants = []
+
+if (!plants){
+    const container = document.querySelector("#container")  
+    container.innerHTML = ""
+
+    const error=document.createElement("p")
+    error.textContent="erreur de chargement des plantes !!"
+    error.classList.add("text-center","col-span-full")
+    container.append(error)
+}else{
+    copyPlants=([...plants])
+    displayPlants(copyPlants)
+}
+
+
 
 
 reference(copyPlants)

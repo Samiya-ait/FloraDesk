@@ -1,6 +1,8 @@
 export async function getPlants() {
     try {
-        const response = await fetch("../plants.json")
+        
+        
+        const response = await fetch("../plans.json")
         if (!response.ok) {
             throw new Error(`erreur: ${response.status}`);
         }
@@ -10,6 +12,7 @@ export async function getPlants() {
 
     } catch (error) {
         console.error(error.message);
+        return null
     }
 }
 

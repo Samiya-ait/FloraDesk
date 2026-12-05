@@ -46,8 +46,17 @@ export function validation(name, price, quantity) {
 }
 
 export function displayPlants(list) {
-    const container = document.querySelector("#container")
+    const container = document.querySelector("#container")  
     container.innerHTML = ""
+
+     if (list.length === 0) {
+        const vide=document.createElement("p")
+        vide.textContent = "résultats introuvables !!"
+        vide.classList.add("w-full","text-center","col-span-full")
+        container.append(vide)
+        return
+    }
+
 
     list.forEach((elt) => {
         container.innerHTML += `
@@ -65,17 +74,18 @@ export function displayPlants(list) {
       <div class="flex gap-5 text-xs p-2 justify-between bg-[#7B9268] rounded-lg mt-2">
       <div>${critiqueStck(elt)}</div>
       <div>
-        <button >
-          <i data-action="modifier" class="pencil fa-solid fa-pencil fa-xl" style="color: white"></i>
+        <button data-action="modifier" >
+          <i class="pencil fa-solid fa-pencil fa-xl" style="color: white"></i>
         </button>
-        <button >
-          <i  data-action="supprimer" class="trash fa-solid fa-trash fa-xl" style="color: white"></i>
-        </button>
+        <button data-action="supprimer">
+          <i   class="trash fa-solid fa-trash fa-xl" style="color: white"></i>
+        </button >
       </div>
       </div>
 </div>
     `
     })
+   
 }
 
 export function addPlant(list) {
