@@ -1,18 +1,15 @@
 import { getCoordinates, getForecast } from "./api.js";
 import { quantitee, reference, totalMoney } from "./dashboard.js";
 
-export function validation(name, price, quantity) {
+
+export function validation(name, price, quantity, errName, errQty, errPrice){
     const nameValue = name.value.trim()
     const priceValue = price.value
     const quantityValue = quantity.value
 
-    const regexNom = /^[a-zA-Z]+$/
+    const regexNom = /^[a-zA-ZÀ-ÿ ]+$/
     const regexQty = /^(0|[1-9][0-9]*)$/
     const regexPrice = /^\d+(\.\d{1,2})?$/
-
-    const errName = document.querySelector("#errName")
-    const errQty = document.querySelector("#errQty")
-    const errPrice = document.querySelector("#errPrice")
 
     errName.textContent = ""
     errQty.textContent = ""
@@ -89,12 +86,16 @@ export function displayPlants(list) {
 }
 
 export function addPlant(list) {
+    const errName = document.querySelector("#errName")
+const errQty = document.querySelector("#errQty")
+const errPrice = document.querySelector("#errPrice")
+
     const ajModal = document.querySelector("#ajouter")
 
     const nameInput = document.querySelector("#nom")
     const priceInput = document.querySelector("#price")
     const qtyInput = document.querySelector("#qty")
-    let validate = validation(nameInput, priceInput, qtyInput)
+    let validate = validation(nameInput, priceInput, qtyInput,errName,errQty,errPrice)
     if (!validate) {
         return
     }
@@ -142,6 +143,11 @@ export function FillUpdateForm(list, modal, id) {
     exposition.value = plant.exposition
     quantity.value = plant.quantity
     price.value = plant.price
+
+    document.querySelector("#errName-mf").textContent = ""
+    document.querySelector("#errQty-mf").textContent = ""
+    document.querySelector("#errPrice-mf").textContent = ""
+
     modal.showModal()
 }
 export function updateCard(list, id) {
@@ -151,25 +157,32 @@ export function updateCard(list, id) {
     const quantite = document.querySelector("#qty-mf")
     const price = document.querySelector("#price-mf")
 
+    const errName = document.querySelector("#errName-mf")
+const errQty = document.querySelector("#errQty-mf")
+const errPrice = document.querySelector("#errPrice-mf")
+
+    let validate = validation(name, price, quantite,errName,errQty,errPrice)
+    if (!validate) {
+        return
+    }
     if (id !== null) {
-        // const plant = list.find(elt => elt.id === id)
+        
         const index = list.findIndex(elt => elt.id === id)
         const plant = list[index]
-        plant.name = name.value
+        plant.name = validate.name
         plant.category = category.value
         plant.exposition = exposition.value
-        plant.quantity = quantite.value
-        plant.price = price.value
+        plant.quantity = validate.quantity
+        plant.price =validate.price
 
-        // list.push(plant)
-        list[index] = plant
-        id = null
         displayPlants(list)
-
-        document.querySelector("#formUp").reset()
+        
         reference(list)
         quantitee(list)
         totalMoney(list)
+        document.querySelector("#formUp").reset()
+        const mfModal=document.querySelector("#modifier")
+        mfModal.close()
     }
 }
 

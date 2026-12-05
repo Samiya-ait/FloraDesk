@@ -74,7 +74,7 @@ container.addEventListener("click",(e)=>{
 formUp.addEventListener("submit",(e)=>{
     e.preventDefault()
     updateCard(copyPlants,IdUpdate)
-    mfModal.close()
+    // mfModal.close()
 })
 
 const btnDelete=document.querySelector("#eltDelete")
