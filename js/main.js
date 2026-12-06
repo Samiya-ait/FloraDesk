@@ -1,7 +1,7 @@
 import { getCoordinates, getForecast, getPlants } from "./api.js";
 import { quantitee,  reference, totalMoney } from "./dashboard.js";
 import { rechFilter, sorting } from "./filters.js";
-import { addPlant, deleteCard, displayPlants, displayWeather, FillUpdateForm, getWeather, updateCard } from "./inventory.js";
+import { addPlant, deleteCard, displayPlants, displayWeather, FillUpdateForm, showWeatherMessage, updateCard } from "./inventory.js";
 
 let plants=await getPlants()
 let copyPlants = []
@@ -128,27 +128,24 @@ selectTri.addEventListener("change",(e)=>{
 const searchMeteo=document.querySelector("#searchMeteo")
 searchMeteo.addEventListener("change",async(e)=>{
 
-    const NoWeather=document.querySelector("#NoWeather")
-
     const city = searchMeteo.value.trim();
     if (city === "") return;
     
     const coordinates=await getCoordinates(city)
 
     if(coordinates===null){    
-    NoWeather.textContent="Impossible de récupérer la météo, veuillez réessayer"
+    showWeatherMessage("Impossible de récupérer la météo, veuillez réessayer")
     return
     }
 
     if(coordinates.length===0){
-        NoWeather.textContent="ville introuvable !!";
+        showWeatherMessage("ville introuvable !!")
         return
     }
     const weather=await getForecast(coordinates)
-    console.log(weather);
     
     if(weather===null){    
-    NoWeather.textContent="Impossible de récupérer la météo, veuillez réessayer"
+    showWeatherMessage("Impossible de récupérer la météo, veuillez réessayer")
     return
     }
     

@@ -196,13 +196,6 @@ export function deleteCard(list, id) {
     return array
 }
 
-
-export async function getWeather(city) {
-    const coordinates = await getCoordinates(city)
-    const weather = await getForecast(coordinates)
-    return weather
-}
-
 export function getAdvice(weather) {
     const temperature = weather.temperature_2m;
     const precipitation = weather.precipitation;
@@ -236,5 +229,15 @@ export function displayWeather(city, weather) {
             <p class="text-[#58745D]">${getAdvice(weather)}</p>
           </div>
     `
+}
+
+export function showWeatherMessage(text) {
+    const weatherCard = document.querySelector("#weatherCard")
+    weatherCard.innerHTML = ""
+
+    const message = document.createElement("p")
+    message.textContent = text
+    message.classList.add("w-full", "text-center", "p-2", "font-bold")
+    weatherCard.append(message)
 }
 
