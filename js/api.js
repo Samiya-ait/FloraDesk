@@ -35,9 +35,7 @@ export async function getCoordinates(city) {
 }
 
 export async function getForecast(coordinates){
-    const NoWeather=document.querySelector("#NoWeather")
-    NoWeather.textContent="téléchargement..."
-    
+
     try{
         const response=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coordinates[0].latitude}&longitude=${coordinates[0].longitude}&current=temperature_2m,precipitation,wind_speed_10m`)
         if(!response.ok){

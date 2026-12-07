@@ -133,6 +133,8 @@ searchMeteo.addEventListener("change", async (e) => {
     const city = searchMeteo.value.trim();
     if (city === "") return;
 
+    showWeatherMessage("téléchargement...")
+
     const coordinates = await getCoordinates(city)
 
     if (coordinates === null) {
