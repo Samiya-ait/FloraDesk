@@ -20,7 +20,7 @@ export function validation(name, price, quantity, errName, errQty, errPrice){
         errName.classList.add("text-red-600", "text-xs")
         return
     } else if (!regexNom.test(nameValue)) {
-        errName.textContent = "saisez selement les lettres alphabétique"
+        errName.textContent = "pas de chiffres ni de symboles"
         errName.classList.add("text-red-600", "text-xs")
         return
     }
@@ -119,7 +119,8 @@ const errPrice = document.querySelector("#errPrice")
     quantitee(list)
     totalMoney(list)
     ajModal.close()
-    document.querySelector("#formAj").reset()
+    
+    
 }
 
 function critiqueStck(plant) {

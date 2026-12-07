@@ -31,6 +31,10 @@ const addBtn=document.querySelector("#addBtn")
 const ajModal=document.querySelector("#ajouter")
 
 addBtn.addEventListener("click",(e)=>{
+    document.querySelector("#errName").textContent = ""
+    document.querySelector("#errQty").textContent = ""
+    document.querySelector("#errPrice").textContent = ""
+    document.querySelector("#formAj").reset()
     ajModal.showModal()
 })
 
