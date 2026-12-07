@@ -182,8 +182,6 @@ export function updateCard(list, id) {
 
 export function deleteCard(list, id) {
     const array = list.filter(elt => elt.id !== id)
-    displayPlants(array)
-    id = null
     reference(array)
     quantitee(array)
     totalMoney(array)
@@ -228,7 +226,7 @@ export function displayWeather(city, weather) {
 export function showWeatherMessage(text) {
     const weatherCard = document.querySelector("#weatherCard")
     weatherCard.innerHTML = ""
-    
+
     const message = document.createElement("p")
     message.textContent = text
     message.classList.add("w-full", "text-center", "p-2", "font-bold")
