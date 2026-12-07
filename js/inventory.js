@@ -55,24 +55,36 @@ export function displayPlants(list) {
 
     list.forEach((elt) => {
         container.innerHTML += `
-<div class="carte p-4 h-full border border-4 border-[#7B9268] rounded-lg" data-id=${elt.id}>
+<div class="carte flex flex-col h-full border border-2 border-[#7B9268] bg-white  rounded-lg" data-id=${elt.id}>
       <img
         src="${elt.image || "../assets/images/no_img.jpg"}"
         alt="${elt.name}"
-        class="w-full h-40 object-contain mb-4"
+        class="w-full h-48 object-cover"
       />
-      <p>name: ${elt.name || elt.scientificName}</p>
-      <p>category: ${elt.category}</p>
-      <p>exposition: ${elt.exposition}</p>
-      <p>stock: ${elt.quantity}</p>
-      <p>prix: ${elt.price}</p>
-      <div class="flex gap-5 text-xs p-2 justify-between bg-[#7B9268] rounded-lg mt-2">
-      <div>${critiqueStck(elt)}</div>
-      <div>
-        <button data-action="modifier" >
+
+      <div class=" p-4 gap-2">
+    <h3 class="text-lg font-bold text-[#3f4f33] ">
+      ${elt.name || elt.scientificName}
+    </h3>
+
+    <span class=" text-xs px-2 py-1 rounded-full bg-[#7B9268] text-[#3f4f33]">
+      ${elt.category}
+    </span>
+
+    <p class="text-sm text-gray-600">${elt.exposition}</p>
+    <div class="flex justify-between items-center text-sm mt-1">
+      <span class="text-gray-600">Stock : <strong>${elt.quantity}</strong></span>
+      <span class="text-base font-bold text-[#3f4f33]">${elt.price} DH</span>
+    </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-5 text-xs p-3 bg-[#7B9268]">
+    <div>${critiqueStck(elt)}</div>
+      <div class="flex gap-4">
+        <button data-action="modifier" aria-label="Modifier" >
           <i class="pencil fa-solid fa-pencil fa-xl" style="color: white"></i>
         </button>
-        <button data-action="supprimer">
+        <button data-action="supprimer" aria-label="Supprimer">
           <i   class="trash fa-solid fa-trash fa-xl" style="color: white"></i>
         </button >
       </div>
