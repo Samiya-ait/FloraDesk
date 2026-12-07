@@ -1,8 +1,7 @@
-import { getCoordinates, getForecast } from "./api.js";
 import { quantitee, reference, totalMoney } from "./dashboard.js";
 
 
-export function validation(name, price, quantity, errName, errQty, errPrice){
+export function validation(name, price, quantity, errName, errQty, errPrice) {
     const nameValue = name.value.trim()
     const priceValue = price.value
     const quantityValue = quantity.value
@@ -39,17 +38,16 @@ export function validation(name, price, quantity, errName, errQty, errPrice){
         quantity: Number(quantityValue),
         price: Number(priceValue)
     }
-
 }
 
 export function displayPlants(list) {
-    const container = document.querySelector("#container")  
+    const container = document.querySelector("#container")
     container.innerHTML = ""
 
-     if (list.length === 0) {
-        const vide=document.createElement("p")
+    if (list.length === 0) {
+        const vide = document.createElement("p")
         vide.textContent = "résultats introuvables !!"
-        vide.classList.add("w-full","text-center","col-span-full")
+        vide.classList.add("w-full", "text-center", "col-span-full")
         container.append(vide)
         return
     }
@@ -82,20 +80,20 @@ export function displayPlants(list) {
 </div>
     `
     })
-   
+
 }
 
 export function addPlant(list) {
     const errName = document.querySelector("#errName")
-const errQty = document.querySelector("#errQty")
-const errPrice = document.querySelector("#errPrice")
+    const errQty = document.querySelector("#errQty")
+    const errPrice = document.querySelector("#errPrice")
 
     const ajModal = document.querySelector("#ajouter")
 
     const nameInput = document.querySelector("#nom")
     const priceInput = document.querySelector("#price")
     const qtyInput = document.querySelector("#qty")
-    let validate = validation(nameInput, priceInput, qtyInput,errName,errQty,errPrice)
+    let validate = validation(nameInput, priceInput, qtyInput, errName, errQty, errPrice)
     if (!validate) {
         return
     }
@@ -118,8 +116,6 @@ const errPrice = document.querySelector("#errPrice")
     quantitee(list)
     totalMoney(list)
     ajModal.close()
-    
-    
 }
 
 function critiqueStck(plant) {
@@ -150,6 +146,7 @@ export function FillUpdateForm(list, modal, id) {
 
     modal.showModal()
 }
+
 export function updateCard(list, id) {
     const name = document.querySelector("#nom-mf")
     const category = document.querySelector("#cat-mf")
@@ -158,27 +155,27 @@ export function updateCard(list, id) {
     const price = document.querySelector("#price-mf")
 
     const errName = document.querySelector("#errName-mf")
-const errQty = document.querySelector("#errQty-mf")
-const errPrice = document.querySelector("#errPrice-mf")
+    const errQty = document.querySelector("#errQty-mf")
+    const errPrice = document.querySelector("#errPrice-mf")
 
-    let validate = validation(name, price, quantite,errName,errQty,errPrice)
+    let validate = validation(name, price, quantite, errName, errQty, errPrice)
     if (!validate) {
         return
     }
     if (id !== null) {
-        
+
         const index = list.findIndex(elt => elt.id === id)
         const plant = list[index]
         plant.name = validate.name
         plant.category = category.value
         plant.exposition = exposition.value
         plant.quantity = validate.quantity
-        plant.price =validate.price
+        plant.price = validate.price
         reference(list)
         quantitee(list)
         totalMoney(list)
         document.querySelector("#formUp").reset()
-        const mfModal=document.querySelector("#modifier")
+        const mfModal = document.querySelector("#modifier")
         mfModal.close()
     }
 }
@@ -231,7 +228,7 @@ export function displayWeather(city, weather) {
 export function showWeatherMessage(text) {
     const weatherCard = document.querySelector("#weatherCard")
     weatherCard.innerHTML = ""
-
+    
     const message = document.createElement("p")
     message.textContent = text
     message.classList.add("w-full", "text-center", "p-2", "font-bold")

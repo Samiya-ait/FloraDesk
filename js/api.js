@@ -32,7 +32,6 @@ export async function getCoordinates(city) {
         console.error(error.message);
         return null
     }
-
 }
 
 export async function getForecast(coordinates){

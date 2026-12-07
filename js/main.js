@@ -20,12 +20,9 @@ if (!plants) {
 }
 
 
-
-
 reference(copyPlants)
 quantitee(copyPlants)
 totalMoney(copyPlants)
-
 
 const addBtn = document.querySelector("#addBtn")
 const ajModal = document.querySelector("#ajouter")
@@ -59,8 +56,6 @@ let IdUpdate = null
 let IdSupp = null
 
 container.addEventListener("click", (e) => {
-
-
     const click = e.target.closest("[data-action]")
     if (!click) return
 
@@ -74,7 +69,6 @@ container.addEventListener("click", (e) => {
         IdSupp = id
         suppModal.showModal()
     }
-
 })
 
 formUp.addEventListener("submit", (e) => {
@@ -119,22 +113,18 @@ cardSearch.addEventListener("input", (e) => {
     searchCard = cardSearch.value.trim()
     const sorted = sorting(order, rechFilter(copyPlants, searchCard, filter))
     displayPlants(sorted)
-
-
 })
 
 selectCat.addEventListener("change", (e) => {
     filter = e.target.value
     const sorted = sorting(order, rechFilter(copyPlants, searchCard, filter))
     displayPlants(sorted)
-
 })
 
 selectTri.addEventListener("change", (e) => {
     order = e.target.value
     const sorted = sorting(order, rechFilter(copyPlants, searchCard, filter))
     displayPlants(sorted)
-
 })
 
 const searchMeteo = document.querySelector("#searchMeteo")
