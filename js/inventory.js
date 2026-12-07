@@ -114,7 +114,6 @@ const errPrice = document.querySelector("#errPrice")
         image: "../assets/images/no_img.jpg"
     }
     list.push(plantObj)
-    displayPlants(list)
     reference(list)
     quantitee(list)
     totalMoney(list)
@@ -175,9 +174,6 @@ const errPrice = document.querySelector("#errPrice-mf")
         plant.exposition = exposition.value
         plant.quantity = validate.quantity
         plant.price =validate.price
-
-        displayPlants(list)
-        
         reference(list)
         quantitee(list)
         totalMoney(list)
