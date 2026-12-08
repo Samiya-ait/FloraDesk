@@ -8,12 +8,10 @@ export function reference(list) {
 }
 
 export function quantitee(list) {
-    // const qte = list.reduce((acc, curr) => curr.quantity + acc, 0)
     const qte = list.reduce((acc, curr) => acc + Number(curr.quantity) , 0)
 
     const quanti = document.querySelector("#quant")
     quanti.textContent = qte
-    console.log(typeof qte);
 }
 
 export function totalMoney(list) {
