@@ -175,9 +175,7 @@ export function updateCard(list, id) {
         return
     }
     if (id !== null) {
-
-        const index = list.findIndex(elt => elt.id === id)
-        const plant = list[index]
+        const plant = list.find(elt => elt.id === id)
         plant.name = validate.name
         plant.category = category.value
         plant.exposition = exposition.value
